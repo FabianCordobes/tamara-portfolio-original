@@ -1545,3 +1545,42 @@ button, input, select, textarea { font-family: inherit; }
 }
 @media(min-width:1180px) { .cm-brand-gallery { grid-template-columns:repeat(4,minmax(0,1fr)); } }
 @media(max-width:480px) { .cm-brand-gallery { grid-template-columns:1fr; } .cm-instagram-media { height:460px; } }
+
+
+/* Selección de trabajos: títulos, contexto y galerías independientes dentro de cada marca. */
+.cm-brand-gallery { display:grid; grid-template-columns:minmax(0,1fr); gap:1.35rem; }
+.cm-brand-work-group { min-width:0; }
+.cm-brand-work-group > h4 {
+  margin:0 0 .8rem;
+  padding-bottom:.65rem;
+  border-bottom:1px solid #393832;
+  color:#c2a05d;
+  font-size:.78rem;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+}
+.cm-brand-work-grid {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-items:start;
+  gap:.85rem;
+}
+.cm-visual-card { display:flex; flex-direction:column; }
+.cm-visual-label { min-height:48px; font-weight:600; }
+.cm-visual-description {
+  min-height:4.8em;
+  margin:0;
+  padding:0 .7rem .75rem;
+  color:#aaa49a;
+  font-size:.73rem;
+  line-height:1.6;
+}
+.cm-visual-media { margin-top:auto; }
+@media(min-width:760px) {
+  .cm-brand-work-grid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:1rem; }
+}
+@media(max-width:520px) {
+  .cm-brand-work-grid { grid-template-columns:minmax(0,1fr); }
+  .cm-visual-description { min-height:0; }
+}
