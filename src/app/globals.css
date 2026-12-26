@@ -1315,3 +1315,42 @@ button, input, select, textarea { font-family: inherit; }
   .cm-card-previews { grid-template-columns:minmax(0,1fr); }
   .cm-embedded-post iframe { height:460px; }
 }
+
+
+/* Community Manager — previews limpias y contenido agrupado por marca. */
+.cm-case { grid-template-columns:minmax(0,.92fr) minmax(280px,1.08fr); align-items:stretch; }
+.cm-case:nth-child(even) .cm-case-copy,
+.cm-case:nth-child(even) .cm-project-preview { order:initial; }
+.cm-project-preview { display:flex; min-width:0; flex-direction:column; gap:.85rem; margin:1.25rem; }
+.cm-project-artwork {
+  position:relative;
+  display:flex;
+  min-height:380px;
+  align-items:center;
+  justify-content:center;
+  overflow:hidden;
+  border:1px solid var(--color-line);
+  border-radius:.7rem;
+  background:#111211;
+}
+.cm-project-artwork img { object-fit:contain; }
+.cm-project-artwork-placeholder { flex-direction:column; gap:1rem; padding:2rem; text-align:center; background:radial-gradient(ellipse at center,#302a20 0%,#141514 72%); }
+.cm-project-artwork-placeholder strong { max-width:14ch; color:var(--color-text); font-family:Georgia,serif; font-size:clamp(1.8rem,3vw,2.8rem); line-height:1.08; }
+.cm-project-artwork-placeholder > span:last-child { max-width:34ch; color:var(--color-muted); font-size:.8rem; }
+.cm-project-preview-caption { display:flex; flex-wrap:wrap; justify-content:space-between; gap:.4rem 1rem; color:var(--color-muted); font-size:.72rem; }
+.cm-post-links { display:grid; gap:0; margin-top:1.5rem; border-top:1px solid var(--color-line); }
+.cm-post-links a { display:grid; grid-template-columns:2rem 1fr auto; align-items:center; gap:.6rem; min-height:48px; padding:.65rem .1rem; border-bottom:1px solid var(--color-line); color:var(--color-text); font-size:.82rem; text-decoration:none; }
+.cm-post-links a span:first-child { color:var(--color-accent); font-size:.7rem; }
+.cm-post-links a span:last-child { color:var(--color-accent); }
+.cm-post-links a:hover { color:var(--color-accent); }
+.cm-case-tamms { background:#211f1b; }
+.cm-case-marca-personal { border-color:#76633f; }
+@media (min-width:760px) {
+  .cm-case { grid-template-columns:minmax(0,.92fr) minmax(0,1.08fr); }
+  .cm-project-artwork { min-height:440px; }
+}
+@media (max-width:759px) {
+  .cm-case { grid-template-columns:minmax(0,1fr); }
+  .cm-project-preview { margin:0 1rem 1.25rem; }
+  .cm-project-artwork { min-height:320px; }
+}
