@@ -191,9 +191,8 @@ export default function CasosPorMarca() {
                     </span>
                   ))}
                 </div>
-}
               </div>
-              <ProyectoMedia item={item} />
+              <ProyectoMedia/ item={item} />
             </article>
           ))}
         </div>
