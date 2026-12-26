@@ -1354,3 +1354,89 @@ button, input, select, textarea { font-family: inherit; }
   .cm-project-preview { margin:0 1rem 1.25rem; }
   .cm-project-artwork { min-height:320px; }
 }
+
+
+/* Casos por marca: galería agrupada, con contenido de Instagram recortado para priorizar la pieza. */
+.cm-case-gallery {
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  align-content:start;
+  gap:.85rem;
+  min-width:0;
+  margin:1.25rem;
+}
+.cm-embedded-post,.cm-graphic-preview {
+  min-width:0;
+  margin:0;
+  overflow:hidden;
+  border:1px solid var(--color-line);
+  border-radius:.65rem;
+  background:#111211;
+}
+.cm-embedded-post-heading {
+  display:flex;
+  min-height:44px;
+  align-items:center;
+  gap:.65rem;
+  padding:.6rem .75rem;
+  border-bottom:1px solid var(--color-line);
+}
+.cm-embedded-post-heading strong {
+  overflow:hidden;
+  color:var(--color-text);
+  font-size:.75rem;
+  font-weight:550;
+  text-overflow:ellipsis;
+  white-space:nowrap;
+}
+.cm-embedded-post-number { color:var(--color-accent); font-size:.68rem; }
+.cm-instagram-content {
+  position:relative;
+  height:clamp(280px,34vw,440px);
+  overflow:hidden;
+  background:#111211;
+}
+.cm-instagram-content iframe {
+  position:absolute;
+  top:-64px;
+  left:0;
+  display:block;
+  width:100%;
+  height:calc(100% + 150px);
+  min-height:560px;
+  border:0;
+  background:#111211;
+}
+.cm-embedded-post figcaption { padding:.6rem .75rem .75rem; }
+.cm-embedded-post figcaption a {
+  color:var(--color-accent);
+  font-size:.7rem;
+  text-decoration:underline;
+  text-underline-offset:3px;
+}
+.cm-graphic-frame {
+  position:relative;
+  min-height:320px;
+  aspect-ratio:4/5;
+  overflow:hidden;
+  background:#111211;
+}
+.cm-graphic-frame img { object-fit:contain; }
+.cm-graphic-preview figcaption {
+  padding:.6rem .75rem .75rem;
+  color:var(--color-muted);
+  font-size:.72rem;
+}
+@media (min-width:760px) {
+  .cm-case { grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr); }
+}
+@media (max-width:759px) {
+  .cm-case { grid-template-columns:minmax(0,1fr); }
+  .cm-case-gallery { margin:0 1rem 1.25rem; }
+  .cm-instagram-content { height:420px; }
+  .cm-graphic-frame { min-height:280px; }
+}
+@media (max-width:480px) {
+  .cm-case-gallery { grid-template-columns:minmax(0,1fr); }
+  .cm-instagram-content { height:480px; }
+}
