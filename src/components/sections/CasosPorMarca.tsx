@@ -75,7 +75,7 @@ const PROYECTOS_MARCA: MarcaProyecto[] = [
 ];
 
 function InstagramCardPreview({ brand, post, previewToken }: { brand: string; post: MarcaProyecto["enlacesMarca"][number] | null; previewToken: number }) {
-  const [visible, setVisible] = useState(false);
+  const [visible, setVisible] = useState(true);
 
   useEffect(() => {
     if (!post) return;
@@ -116,7 +116,7 @@ function InstagramCardPreview({ brand, post, previewToken }: { brand: string; po
 }
 
 function CasoMarcaCard({ item, index }: { item: MarcaProyecto; index: number }) {
-  const [selectedPost, setSelectedPost] = useState<MarcaProyecto["enlacesMarca"][number] | null>(null);
+  const [selectedPost, setSelectedPost] = useState<MarcaProyecto["enlacesMarca"][number] | null>(() => item.enlacesMarca[0] ?? null);
   const [previewToken, setPreviewToken] = useState(0);
 
   return (
@@ -140,7 +140,7 @@ function CasoMarcaCard({ item, index }: { item: MarcaProyecto; index: number }) 
                 <button type="button" className="cm-preview-trigger"
                   aria-pressed={selectedPost?.url === post.url}
                   onClick={() => { setSelectedPost(post); setPreviewToken(token => token + 1); }}>
-                  Vista previa 10 s
+                  Ver en vista previa ↗
                 </button>
               )}
             </span>
