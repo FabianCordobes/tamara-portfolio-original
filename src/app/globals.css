@@ -1290,3 +1290,28 @@ button, input, select, textarea { font-family: inherit; }
   .cm-card-preview iframe { height:430px; }
 }
 @media (prefers-reduced-motion:reduce) { .cm-preview-progress > span { animation:none; } }
+
+
+/* Persistent Instagram embeds, strictly grouped inside each brand card. */
+.cm-case { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); align-items:start; }
+.cm-card-previews { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); align-content:start; gap:1rem; min-width:0; margin:1.25rem; }
+.cm-embedded-post { min-width:0; overflow:hidden; border:1px solid #45423b; border-radius:.65rem; background:#111211; }
+.cm-embedded-post-heading { display:flex; min-height:48px; align-items:center; gap:.65rem; padding:.65rem .75rem; border-bottom:1px solid #383a36; }
+.cm-embedded-post-heading strong { overflow:hidden; color:var(--color-text); font-size:.75rem; font-weight:550; text-overflow:ellipsis; white-space:nowrap; }
+.cm-embedded-post-number { color:var(--color-accent); font-size:.68rem; letter-spacing:.08em; }
+.cm-embedded-post iframe { display:block; width:100%; height:460px; border:0; background:#111211; }
+.cm-embedded-post > a { display:block; padding:.65rem .75rem .8rem; color:var(--color-accent); font-size:.7rem; text-decoration:underline; text-underline-offset:3px; }
+.cm-card-preview-empty { grid-column:1/-1; min-height:300px; }
+@media (max-width:1023px) {
+  .cm-card-previews { grid-template-columns:repeat(2,minmax(0,1fr)); gap:.65rem; }
+  .cm-embedded-post iframe { height:410px; }
+}
+@media (max-width:759px) {
+  .cm-case { grid-template-columns:minmax(0,1fr); }
+  .cm-card-previews { grid-template-columns:repeat(2,minmax(0,1fr)); margin:0 1rem 1rem; }
+  .cm-embedded-post iframe { height:390px; }
+}
+@media (max-width:480px) {
+  .cm-card-previews { grid-template-columns:minmax(0,1fr); }
+  .cm-embedded-post iframe { height:460px; }
+}
