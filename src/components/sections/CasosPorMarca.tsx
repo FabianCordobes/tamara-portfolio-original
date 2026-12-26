@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 
 interface MarcaProyecto {
   id: string;
@@ -74,6 +74,46 @@ const PROYECTOS_MARCA: MarcaProyecto[] = [
   },
 ];
 
+function InstagramFloatingPreview({ post, brand }: { post: MarcaProyecto["enlacesMarca"][number]; brand: string }) {
+  const [isOpen, setIsOpen] = useState(false);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const timeoutId = window.setTimeout(() => setIsOpen(false), 10_000);
+    return () => window.clearTimeout(timeoutId);
+  }, [isOpen]);
+
+  return (
+    <span className="cm-preview-wrap">
+      <button
+        type="button"
+        className="cm-preview-trigger"
+        aria-expanded={isOpen}
+        onClick={() => setIsOpen(open => !open)}
+      >
+        Vista previa 10 s <span aria-hidden="true">↗</span>
+      </button>
+      {isOpen && post.embedUrl && (
+        <span className="cm-preview-popover" role="dialog" aria-label={`Vista previa de ${post.label} — ${brand}`}>
+          <span className="cm-preview-popover-head">
+            <span><strong>{post.label}</strong><small>Vista previa · se cierra en 10 segundos</small></span>
+            <button type="button" className="cm-preview-close" aria-label="Cerrar vista previa" onClick={() => setIsOpen(false)}>×</button>
+          </span>
+          <iframe
+            src={post.embedUrl}
+            title={`${post.label} — ${brand}`}
+            loading="eager"
+            allow="encrypted-media"
+            allowFullScreen
+          />
+          <span className="cm-preview-progress" aria-hidden="true"><span /></span>
+          <a href={post.url} target="_blank" rel="noopener noreferrer">Abrir publicación en Instagram ↗</a>
+        </span>
+      )}
+    </span>
+  );
+}
+
 function MediaFallback({ title, detail }: { title: string; detail: string }) {
   return (
     <div className="cm-media-fallback">
@@ -145,23 +185,13 @@ export default function CasosPorMarca() {
                 </a>
                 <div className="cm-post-links" aria-label={`Más publicaciones de ${item.marca}`}>
                   {item.enlacesMarca.map(post => (
-                    <a key={post.url} href={post.url} target="_blank" rel="noopener noreferrer">{post.label} ↗</a>
+                    <span className="cm-post-link-item" key={post.url}>
+                      <a href={post.url} target="_blank" rel="noopener noreferrer">{post.label} ↗</a>
+                      {post.embedUrl && <InstagramFloatingPreview post={post} brand={item.marca} />}
+                    </span>
                   ))}
                 </div>
-                {item.enlacesMarca.some(post => post.embedUrl) && (
-                  <div className="cm-instagram-gallery" aria-label={`Publicaciones destacadas de ${item.marca}`}>
-                    <p className="eyebrow">Publicaciones en Instagram</p>
-                    <div className="cm-instagram-grid">
-                      {item.enlacesMarca.filter(post => post.embedUrl).map(post => (
-                        <figure className="cm-instagram-card" key={post.url}>
-                          <iframe src={post.embedUrl} title={post.label + " — " + item.marca}
-                            loading="lazy" allow="encrypted-media" allowFullScreen />
-                          <figcaption>{post.label}</figcaption>
-                        </figure>
-                      ))}
-                    </div>
-                  </div>
-                )}
+}
               </div>
               <ProyectoMedia item={item} />
             </article>
