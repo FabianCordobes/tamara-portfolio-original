@@ -11,7 +11,7 @@ interface MarcaProyecto {
   flyerSrc: string;
   videoPreviewSrc: string;
   reelPrincipalUrl: string;
-  enlacesMarca: { label: string; url: string }[];
+  enlacesMarca: { label: string; url: string; embedUrl?: string }[];
 }
 
 const PROYECTOS_MARCA: MarcaProyecto[] = [
@@ -26,7 +26,7 @@ const PROYECTOS_MARCA: MarcaProyecto[] = [
     reelPrincipalUrl: "https://www.instagram.com/reel/DIuNLGRpiIV/",
     enlacesMarca: [
       { label: "Reel Campaña Solidaria", url: "https://www.instagram.com/reel/DHbO61Ys9r6/" },
-      { label: "Post de Feed", url: "https://www.instagram.com/p/DQPqZ_7ERWW/" },
+      { label: "Post de Feed", url: "https://www.instagram.com/p/DQPqZ_7ERWW/", embedUrl: "https://www.instagram.com/p/DQPqZ_7ERWW/embed/" },
     ],
   },
   {
@@ -41,7 +41,7 @@ const PROYECTOS_MARCA: MarcaProyecto[] = [
     enlacesMarca: [
       { label: "Carrusel / Post 1", url: "https://www.instagram.com/p/DG9gwZIsFNP/" },
       { label: "Carrusel / Post 2", url: "https://www.instagram.com/p/DA0wr2hR3fq/" },
-      { label: "Carrusel / Post 3", url: "https://www.instagram.com/p/DLxlmRdOkio/" },
+      { label: "Carrusel / Post 3", url: "https://www.instagram.com/p/DLxlmRdOkio/", embedUrl: "https://www.instagram.com/p/DLxlmRdOkio/embed/" },
     ],
   },
   {
@@ -53,9 +53,10 @@ const PROYECTOS_MARCA: MarcaProyecto[] = [
     videoPreviewSrc: "/videos/teaser-tamms-7s.mp4",
     reelPrincipalUrl: "https://www.instagram.com/reel/DL96zPcOJjJ/",
     enlacesMarca: [
+      { label: "Reel destacado", url: "https://www.instagram.com/reel/DL96zPcOJjJ/", embedUrl: "https://www.instagram.com/reel/DL96zPcOJjJ/embed/" },
       { label: "Post Taller 1", url: "https://www.instagram.com/p/C-S-uccxMf_/" },
-      { label: "Post Taller 2", url: "https://www.instagram.com/p/DMlB4jmuRwc/" },
-      { label: "Reel Comunidad", url: "https://www.instagram.com/reel/DQ7Eqkdkci4/" },
+      { label: "Post Taller 2", url: "https://www.instagram.com/p/DMlB4jmuRwc/", embedUrl: "https://www.instagram.com/p/DMlB4jmuRwc/embed/" },
+      { label: "Reel Comunidad", url: "https://www.instagram.com/reel/DQ7Eqkdkci4/", embedUrl: "https://www.instagram.com/reel/DQ7Eqkdkci4/embed/" },
     ],
   },
   {
@@ -67,7 +68,7 @@ const PROYECTOS_MARCA: MarcaProyecto[] = [
     videoPreviewSrc: "/videos/teaser-cultura-7s.mp4",
     reelPrincipalUrl: "https://www.instagram.com/reel/DCRpbyNRC9B/",
     enlacesMarca: [
-      { label: "Reel Agenda / Evento", url: "https://www.instagram.com/reel/DcMUymMxdsP/" },
+      { label: "Reel Agenda / Evento", url: "https://www.instagram.com/reel/DcMUymMxdsP/", embedUrl: "https://www.instagram.com/reel/DcMUymMxdsP/embed/" },
       { label: "Perfil @tammatadia", url: "https://www.instagram.com/tammatadia/" },
     ],
   },
@@ -147,6 +148,20 @@ export default function CasosPorMarca() {
                     <a key={post.url} href={post.url} target="_blank" rel="noopener noreferrer">{post.label} ↗</a>
                   ))}
                 </div>
+                {item.enlacesMarca.some(post => post.embedUrl) && (
+                  <div className="cm-instagram-gallery" aria-label={`Publicaciones destacadas de ${item.marca}`}>
+                    <p className="eyebrow">Publicaciones en Instagram</p>
+                    <div className="cm-instagram-grid">
+                      {item.enlacesMarca.filter(post => post.embedUrl).map(post => (
+                        <figure className="cm-instagram-card" key={post.url}>
+                          <iframe src={post.embedUrl} title={post.label + " — " + item.marca}
+                            loading="lazy" allow="encrypted-media" allowFullScreen />
+                          <figcaption>{post.label}</figcaption>
+                        </figure>
+                      ))}
+                    </div>
+                  </div>
+                )}
               </div>
               <ProyectoMedia item={item} />
             </article>
