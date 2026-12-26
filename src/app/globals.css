@@ -1457,3 +1457,55 @@ button, input, select, textarea { font-family: inherit; }
   .cm-gallery-group-grid { grid-template-columns:minmax(0,1fr); }
   .cm-instagram-content { height:460px; }
 }
+
+
+/* Community Manager portfolio — clear brand-by-brand case presentation. */
+.cm-cases-section { background:#101110; padding-block:clamp(3.5rem,7vw,6rem); }
+.cm-section-heading { display:grid; gap:1rem; align-items:end; margin-bottom:clamp(2rem,4vw,3.5rem); }
+.cm-section-heading h2 { max-width:19ch; margin:.8rem 0 0; font-size:clamp(2.1rem,4.3vw,3.65rem); }
+.cm-section-heading > p { max-width:48ch; color:#b0b0b0; }
+.cm-project-list { display:grid; gap:1.5rem; }
+.cm-project { display:grid; min-width:0; overflow:hidden; border:1px solid #363430; border-radius:1rem; background:#191b1a; }
+.cm-project-info { min-width:0; padding:clamp(1.25rem,3vw,2.5rem); }
+.cm-project-kicker { display:flex; flex-wrap:wrap; gap:.5rem 1rem; align-items:center; color:#b0b0b0; font-size:.73rem; }
+.cm-project-kicker span:first-child { color:#c2a05d; letter-spacing:.12em; }
+.cm-project-info h3 { margin:1.35rem 0 .8rem; font-size:clamp(2rem,4vw,3.2rem); }
+.cm-project-description { max-width:54ch; color:#d0ccc4; line-height:1.75; }
+.cm-project-metric { margin:1rem 0; color:#c2a05d; font-size:1.2rem; font-weight:650; }
+.cm-project-focus { margin-top:1.5rem; }
+.cm-project-focus ul { display:flex; flex-wrap:wrap; gap:.5rem; margin:.75rem 0 0; padding:0; list-style:none; }
+.cm-project-focus li { padding:.35rem .65rem; border:1px solid #45423b; border-radius:99px; color:#d0ccc4; font-size:.72rem; }
+.cm-project-links { margin-top:1.5rem; border-top:1px solid #363430; }
+.cm-project-links h4,.cm-project-post-group h4 { margin:.85rem 0 .45rem; color:#c2a05d; font-size:.76rem; font-weight:600; letter-spacing:.04em; }
+.cm-project-links a { display:grid; grid-template-columns:1.6rem 1fr auto; align-items:center; gap:.5rem; min-height:42px; border-top:1px solid #302f2b; color:#eee9df; font-size:.78rem; }
+.cm-project-links a span:first-child,.cm-project-links a span:last-child { color:#c2a05d; }
+.cm-project-work { display:flex; min-width:0; flex-direction:column; gap:1rem; padding:1rem; border-top:1px solid #363430; background:#141514; }
+.cm-project-work-heading { display:flex; justify-content:space-between; align-items:center; gap:.75rem; padding:.25rem .1rem; color:#aaa49a; font-size:.7rem; }
+.cm-piece-grid,.cm-post-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.75rem; align-items:start; }
+.cm-piece-card,.cm-post-card { min-width:0; overflow:hidden; margin:0; border:1px solid #3b3933; border-radius:.65rem; background:#101110; }
+.cm-piece-frame { position:relative; width:100%; aspect-ratio:4/5; min-height:220px; background:#0d0e0d; }
+.cm-piece-frame img { object-fit:contain; }
+.cm-piece-card figcaption { padding:.6rem .7rem; color:#b0b0b0; font-size:.7rem; }
+.cm-project-post-group { min-width:0; padding-top:.75rem; border-top:1px solid #363430; }
+.cm-post-card-top { display:flex; min-height:42px; align-items:center; gap:.6rem; padding:.5rem .65rem; border-bottom:1px solid #363430; }
+.cm-post-card-top span { color:#c2a05d; font-size:.68rem; }
+.cm-post-card-top strong { overflow:hidden; color:#eee9df; font-size:.72rem; font-weight:550; text-overflow:ellipsis; white-space:nowrap; }
+.cm-post-frame { height:clamp(320px,38vw,470px); overflow:hidden; background:#101110; }
+.cm-post-frame iframe { display:block; width:100%; height:100%; border:0; background:#101110; }
+.cm-post-card figcaption { padding:.6rem .7rem; }
+.cm-post-card figcaption a { color:#c2a05d; font-size:.7rem; text-decoration:underline; text-underline-offset:3px; }
+.cm-project-empty { display:flex; min-height:290px; flex-direction:column; align-items:flex-start; justify-content:center; gap:.7rem; padding:clamp(1.5rem,4vw,3rem); border:1px dashed #62553d; border-radius:.65rem; background:radial-gradient(ellipse at 75% 20%,#2b261d,#111211 72%); }
+.cm-project-empty strong { color:#f5f2eb; font-family:Georgia,serif; font-size:clamp(1.8rem,3vw,2.7rem); }
+.cm-project-empty p { max-width:36ch; margin:0; font-size:.82rem; }
+.cm-project-movia { border-color:#62553d; }
+.cm-project-milpos { border-top:2px solid #c2a05d; }
+@media (min-width:760px) {
+ .cm-section-heading { grid-template-columns:1.1fr .9fr; }
+ .cm-project { grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr); align-items:stretch; }
+ .cm-project-work { padding:1.25rem; border-top:0; border-left:1px solid #363430; }
+ .cm-piece-grid,.cm-post-grid { gap:1rem; }
+}
+@media (max-width:520px) {
+ .cm-piece-grid,.cm-post-grid { grid-template-columns:minmax(0,1fr); }
+ .cm-post-frame { height:460px; }
+}
