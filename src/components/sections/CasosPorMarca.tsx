@@ -25,7 +25,7 @@ const PROYECTOS_MARCA: MarcaProyecto[] = [
     videoPreviewSrc: "/videos/teaser-full-medios-7s.mp4",
     reelPrincipalUrl: "https://www.instagram.com/reel/DIuNLGRpiIV/",
     enlacesMarca: [
-      { label: "Reel Campaña Solidaria", url: "https://www.instagram.com/reel/DHbO61Ys9r6/" },
+      { label: "Reel Campaña Solidaria", url: "https://www.instagram.com/reel/DHbO61Ys9r6/", embedUrl: "https://www.instagram.com/reel/DHbO61Ys9r6/embed/" },
       { label: "Post de Feed", url: "https://www.instagram.com/p/DQPqZ_7ERWW/", embedUrl: "https://www.instagram.com/p/DQPqZ_7ERWW/embed/" },
     ],
   },
@@ -39,8 +39,8 @@ const PROYECTOS_MARCA: MarcaProyecto[] = [
     videoPreviewSrc: "/videos/teaser-milpos-7s.mp4",
     reelPrincipalUrl: "https://www.instagram.com/reel/DFnME3vMD42/",
     enlacesMarca: [
-      { label: "Carrusel / Post 1", url: "https://www.instagram.com/p/DG9gwZIsFNP/" },
-      { label: "Carrusel / Post 2", url: "https://www.instagram.com/p/DA0wr2hR3fq/" },
+      { label: "Carrusel / Post 1", url: "https://www.instagram.com/p/DG9gwZIsFNP/", embedUrl: "https://www.instagram.com/p/DG9gwZIsFNP/embed/" },
+      { label: "Carrusel / Post 2", url: "https://www.instagram.com/p/DA0wr2hR3fq/", embedUrl: "https://www.instagram.com/p/DA0wr2hR3fq/embed/" },
       { label: "Carrusel / Post 3", url: "https://www.instagram.com/p/DLxlmRdOkio/", embedUrl: "https://www.instagram.com/p/DLxlmRdOkio/embed/" },
     ],
   },
@@ -54,7 +54,7 @@ const PROYECTOS_MARCA: MarcaProyecto[] = [
     reelPrincipalUrl: "https://www.instagram.com/reel/DL96zPcOJjJ/",
     enlacesMarca: [
       { label: "Reel destacado", url: "https://www.instagram.com/reel/DL96zPcOJjJ/", embedUrl: "https://www.instagram.com/reel/DL96zPcOJjJ/embed/" },
-      { label: "Post Taller 1", url: "https://www.instagram.com/p/C-S-uccxMf_/" },
+      { label: "Post Taller 1", url: "https://www.instagram.com/p/C-S-uccxMf_/", embedUrl: "https://www.instagram.com/p/C-S-uccxMf_/embed/" },
       { label: "Post Taller 2", url: "https://www.instagram.com/p/DMlB4jmuRwc/", embedUrl: "https://www.instagram.com/p/DMlB4jmuRwc/embed/" },
       { label: "Reel Comunidad", url: "https://www.instagram.com/reel/DQ7Eqkdkci4/", embedUrl: "https://www.instagram.com/reel/DQ7Eqkdkci4/embed/" },
     ],
