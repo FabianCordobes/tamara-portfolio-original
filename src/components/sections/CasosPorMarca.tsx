@@ -74,7 +74,7 @@ const PROYECTOS_MARCA: MarcaProyecto[] = [
   },
 ];
 
-function InstagramCardPreview({ brand, post }: { brand: string; post: MarcaProyecto["enlacesMarca"][number] | null }) {
+function InstagramCardPreview({ brand, post, previewToken }: { brand: string; post: MarcaProyecto["enlacesMarca"][number] | null; previewToken: number }) {
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
@@ -85,7 +85,7 @@ function InstagramCardPreview({ brand, post }: { brand: string; post: MarcaProye
     setVisible(true);
     const timeoutId = window.setTimeout(() => setVisible(false), 10_000);
     return () => window.clearTimeout(timeoutId);
-  }, [post]);
+  }, [post, previewToken]);
 
   return (
     <aside className="cm-card-preview" aria-label={`Vista previa de Instagram de ${brand}`}>
@@ -121,6 +121,7 @@ function InstagramCardPreview({ brand, post }: { brand: string; post: MarcaProye
 
 function CasoMarcaCard({ item, index }: { item: MarcaProyecto; index: number }) {
   const [selectedPost, setSelectedPost] = useState<MarcaProyecto["enlacesMarca"][number] | null>(null);
+  const [previewToken, setPreviewToken] = useState(0);
 
   return (
     <article className={`cm-case cm-case-${item.id}`}>
@@ -142,7 +143,7 @@ function CasoMarcaCard({ item, index }: { item: MarcaProyecto; index: number }) 
               {post.embedUrl && (
                 <button type="button" className="cm-preview-trigger"
                   aria-pressed={selectedPost?.url === post.url}
-                  onClick={() => setSelectedPost(post)}>
+                  onClick={() => { setSelectedPost(post); setPreviewToken(token => token + 1); }}>
                   Vista previa 10 s
                 </button>
               )}
@@ -150,7 +151,7 @@ function CasoMarcaCard({ item, index }: { item: MarcaProyecto; index: number }) 
           ))}
         </div>
       </div>
-      <InstagramCardPreview brand={item.marca} post={selectedPost} />
+      <InstagramCardPreview brand={item.marca} post={selectedPost} previewToken={previewToken} />
     </article>
   );
 }
