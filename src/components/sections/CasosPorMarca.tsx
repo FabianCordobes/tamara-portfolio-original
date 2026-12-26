@@ -57,7 +57,7 @@ const PROYECTOS: Proyecto[] = [
 ];
 
 function PublicacionCard({ post, index }: { post: Publicacion; index: number }) {
-  const shortcode = post.url.match(/instagram\\.com\\/(?:p|reel)\\/([^/?]+)/)?.[1];
+  const shortcode = post.url.match(/instagram\.com\/(?:p|reel)\/([^/?]+)/)?.[1];
   const embedUrl = shortcode ? `https://www.instagram.com/${post.tipo}/${shortcode}/embed/?hidecaption=true` : post.url;
   return <article className="cm-visual-card cm-instagram-card">
     <div className="cm-visual-label"><span>{String(index + 1).padStart(2, "0")}</span>{post.label}</div>
