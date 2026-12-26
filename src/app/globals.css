@@ -1440,3 +1440,39 @@ button, input, select, textarea { font-family: inherit; }
   .cm-case-gallery { grid-template-columns:minmax(0,1fr); }
   .cm-instagram-content { height:480px; }
 }
+
+
+/* Community Manager: grupos internos para mantener cada marca separada. */
+.cm-post-group { margin-top:1.35rem; }
+.cm-post-group h4,.cm-gallery-group h4 {
+  margin:0 0 .6rem;
+  color:var(--color-accent);
+  font-size:.75rem;
+  font-weight:600;
+  letter-spacing:.045em;
+}
+.cm-gallery-group { grid-column:1/-1; min-width:0; padding-top:.9rem; border-top:1px solid var(--color-line); }
+.cm-gallery-group-grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:.85rem; }
+.cm-case-full-medios .cm-case-gallery { min-height:100%; }
+.cm-gallery-note {
+  display:flex; min-height:300px; flex-direction:column; justify-content:center;
+  gap:.65rem; padding:2rem; border:1px solid var(--color-line);
+  border-radius:.65rem; background:radial-gradient(ellipse at 70% 30%,#302a20,#111211 70%);
+}
+.cm-gallery-note strong { color:var(--color-text); font-family:Georgia,serif; font-size:clamp(1.7rem,3vw,2.4rem); }
+.cm-gallery-note p { max-width:34ch; font-size:.85rem; }
+.cm-instagram-content { height:clamp(300px,34vw,440px); }
+.cm-instagram-content iframe {
+  top:-140px;
+  height:760px;
+  min-height:760px;
+}
+@media (max-width:759px) {
+  .cm-gallery-group-grid { grid-template-columns:repeat(2,minmax(0,1fr)); }
+  .cm-instagram-content { height:400px; }
+  .cm-instagram-content iframe { top:-140px; height:760px; min-height:760px; }
+}
+@media (max-width:480px) {
+  .cm-gallery-group-grid { grid-template-columns:minmax(0,1fr); }
+  .cm-instagram-content { height:460px; }
+}
