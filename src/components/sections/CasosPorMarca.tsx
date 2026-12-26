@@ -14,25 +14,29 @@ interface PiezaGrafica {
   label: string;
 }
 
+interface GrupoPublicaciones {
+  titulo: string;
+  publicaciones: Publicacion[];
+}
+
 interface MarcaProyecto {
   id: string;
   marca: string;
   categoria: string;
   descripcion: string;
-  publicaciones: Publicacion[];
+  metrica?: string;
   piezas?: PiezaGrafica[];
+  grupos?: GrupoPublicaciones[];
 }
 
 const PROYECTOS_MARCA: MarcaProyecto[] = [
   {
     id: "full-medios",
-    marca: "Full Medios · Canal 22",
+    marca: "Full Medios",
     categoria: "Comunicación digital · Difusión",
     descripcion:
-      "Producción y difusión de contenidos para medios y proyectos digitales. Las acciones vinculadas a Canal 22 se presentan aquí como parte de la promoción de la marca personal de Tamara Atadía, no como una marca independiente.",
-    publicaciones: [
-      { label: "Canal 22 · Publicación", url: "https://www.instagram.com/p/DQPqZ_7ERWW/", tipo: "p" },
-    ],
+      "Trabajo de comunicación y difusión digital para Full Medios. Este caso se presenta de forma independiente: no incluye las acciones de Canal 22, que corresponden a la promoción de la marca personal de Tamara Atadía.",
+    metrica: "+16.000 vistas orgánicas",
   },
   {
     id: "milpos",
@@ -40,8 +44,13 @@ const PROYECTOS_MARCA: MarcaProyecto[] = [
     categoria: "Impacto social · Educación ambiental",
     descripcion:
       "Comunicación de campañas ambientales y educación sobre residuos electrónicos (RAEE), con piezas dirigidas a escuelas técnicas y a la comunidad.",
-    publicaciones: [
-      { label: "Día Internacional de la Mujer", url: "https://www.instagram.com/p/DLxlmRdOkio/", tipo: "p" },
+    grupos: [
+      {
+        titulo: "Milpos · Publicaciones",
+        publicaciones: [
+          { label: "Día Internacional de la Mujer", url: "https://www.instagram.com/p/DLxlmRdOkio/", tipo: "p" },
+        ],
+      },
     ],
   },
   {
@@ -49,23 +58,34 @@ const PROYECTOS_MARCA: MarcaProyecto[] = [
     marca: "Tamara Atadía",
     categoria: "Marca personal · Identidad artística y formación",
     descripcion:
-      "Piezas que presentan la identidad artística de Tamara Atadía, sus propuestas de formación musical y sus presentaciones. Las publicaciones de Tamms Oficial se agrupan aquí como parte de su actividad profesional y marca personal.",
+      "Comunicación de la identidad artística y profesional de Tamara Atadía: formación musical, presentaciones y difusión de su propuesta. Las piezas de Tamms Oficial forman parte de este mismo universo de marca personal.",
     piezas: [
       {
         src: "/images/projects/tamara-atadia-taller-musica.webp",
         alt: "Flyer del Taller de Música y Canto coordinado por Tamara Atadía",
-        label: "Taller de música y canto",
+        label: "Formación · Taller de música y canto",
       },
       {
         src: "/images/projects/tamara-atadia-evento-la-dispensa.webp",
         alt: "Flyer de presentación de Tamara Atadía en La Dispensa",
-        label: "Presentación en La Dispensa",
+        label: "Identidad artística · Presentación en La Dispensa",
       },
     ],
-    publicaciones: [
-      { label: "Tamms Oficial · Reel 1", url: "https://www.instagram.com/reel/DL96zPcOJjJ/", tipo: "reel" },
-      { label: "Tamms Oficial · Reel 2", url: "https://www.instagram.com/reel/DQ7Eqkdkci4/", tipo: "reel" },
-      { label: "Tamms Oficial · Taller", url: "https://www.instagram.com/p/DMlB4jmuRwc/", tipo: "p" },
+    grupos: [
+      {
+        titulo: "Tamms Oficial · Marca personal y formación",
+        publicaciones: [
+          { label: "Tamms Oficial · Reel", url: "https://www.instagram.com/reel/DL96zPcOJjJ/", tipo: "reel" },
+          { label: "Tamms Oficial · Reel", url: "https://www.instagram.com/reel/DQ7Eqkdkci4/", tipo: "reel" },
+          { label: "Tamms Oficial · Taller", url: "https://www.instagram.com/p/DMlB4jmuRwc/", tipo: "p" },
+        ],
+      },
+      {
+        titulo: "Canal 22 · Promoción de Tamara Atadía",
+        publicaciones: [
+          { label: "Canal 22 · Publicación promocional", url: "https://www.instagram.com/p/DQPqZ_7ERWW/", tipo: "p" },
+        ],
+      },
     ],
   },
   {
@@ -73,7 +93,7 @@ const PROYECTOS_MARCA: MarcaProyecto[] = [
     marca: "Producción cultural · Eventos",
     categoria: "Agenda cultural · Música en vivo",
     descripcion:
-      "Comunicación visual de eventos y propuestas musicales. Cada pieza se presenta como parte de la producción cultural, diferenciada de la promoción de la marca personal.",
+      "Difusión gráfica y digital de propuestas culturales y eventos musicales. Este material se mantiene separado de la comunicación de marca personal de Tamara Atadía.",
     piezas: [
       {
         src: "/images/projects/produccion-cultural-cinema-rock.webp",
@@ -81,8 +101,13 @@ const PROYECTOS_MARCA: MarcaProyecto[] = [
         label: "Cinema Rock · Agenda musical",
       },
     ],
-    publicaciones: [
-      { label: "Agenda cultural · Reel", url: "https://www.instagram.com/reel/DcMUymMxdsP/", tipo: "reel" },
+    grupos: [
+      {
+        titulo: "Producción cultural · Publicaciones",
+        publicaciones: [
+          { label: "Agenda cultural · Reel", url: "https://www.instagram.com/reel/DcMUymMxdsP/", tipo: "reel" },
+        ],
+      },
     ],
   },
 ];
@@ -141,21 +166,41 @@ function CasoMarcaCard({ item, index }: { item: MarcaProyecto; index: number }) 
         </div>
         <h3>{item.marca}</h3>
         <p className="cm-case-description">{item.descripcion}</p>
-        <div className="cm-post-links" aria-label={`Publicaciones de ${item.marca}`}>
-          {item.publicaciones.map((post, postIndex) => (
-            <a key={post.url} href={post.url} target="_blank" rel="noopener noreferrer">
-              <span>{String(postIndex + 1).padStart(2, "0")}</span>
-              {post.label}
-              <span aria-hidden="true">↗</span>
-            </a>
-          ))}
-        </div>
+        {item.metrica ? <p className="cm-case-metric">{item.metrica}</p> : null}
+        {item.grupos?.map((group) => (
+          <div className="cm-post-group" key={group.titulo}>
+            <h4>{group.titulo}</h4>
+            <div className="cm-post-links" aria-label={group.titulo}>
+              {group.publicaciones.map((post, postIndex) => (
+                <a key={post.url} href={post.url} target="_blank" rel="noopener noreferrer">
+                  <span>{String(postIndex + 1).padStart(2, "0")}</span>
+                  {post.label}
+                  <span aria-hidden="true">↗</span>
+                </a>
+              ))}
+            </div>
+          </div>
+        ))}
       </div>
       <div className="cm-case-gallery" aria-label={`Contenido de ${item.marca}`}>
         {item.piezas?.map((piece) => <GraphicPreview key={piece.src} piece={piece} />)}
-        {item.publicaciones.map((post, postIndex) => (
-          <InstagramPreview key={post.url} post={post} index={postIndex} />
+        {item.grupos?.map((group) => (
+          <section className="cm-gallery-group" key={group.titulo} aria-label={group.titulo}>
+            <h4>{group.titulo}</h4>
+            <div className="cm-gallery-group-grid">
+              {group.publicaciones.map((post, postIndex) => (
+                <InstagramPreview key={post.url} post={post} index={postIndex} />
+              ))}
+            </div>
+          </section>
         ))}
+        {!item.piezas?.length && !item.grupos?.length ? (
+          <div className="cm-gallery-note">
+            <span className="eyebrow">Caso de comunicación</span>
+            <strong>Resultados y difusión</strong>
+            <p>La selección visual de este proyecto se mantiene separada de las publicaciones de otras marcas.</p>
+          </div>
+        ) : null}
       </div>
     </article>
   );
