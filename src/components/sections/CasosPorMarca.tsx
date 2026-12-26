@@ -1,7 +1,5 @@
 "use client";
 
-import { useEffect, useState } from "react";
-
 interface MarcaProyecto {
   id: string;
   marca: string;
@@ -74,51 +72,38 @@ const PROYECTOS_MARCA: MarcaProyecto[] = [
   },
 ];
 
-function InstagramCardPreview({ brand, post, previewToken }: { brand: string; post: MarcaProyecto["enlacesMarca"][number] | null; previewToken: number }) {
-  const [visible, setVisible] = useState(true);
-
-  useEffect(() => {
-    if (!post) return;
-    const timeoutId = window.setTimeout(() => setVisible(false), 10_000);
-    return () => window.clearTimeout(timeoutId);
-  }, [post]);
+function InstagramPreviews({ item }: { item: MarcaProyecto }) {
+  const posts = item.enlacesMarca.filter(post => post.embedUrl);
 
   return (
-    <aside className="cm-card-preview" aria-label={`Vista previa de Instagram de ${brand}`}>
-      {post && visible ? (
-        <>
-          <div className="cm-card-preview-heading">
-            <span><strong>{post.label}</strong><small>Vista previa · 10 segundos</small></span>
-            <span className="cm-preview-live">PREVIEW</span>
+    <div className="cm-card-previews" aria-label={`Publicaciones de ${item.marca}`}>
+      {posts.map((post, index) => (
+        <article className="cm-embedded-post" key={post.url}>
+          <div className="cm-embedded-post-heading">
+            <span className="cm-embedded-post-number">{String(index + 1).padStart(2, "0")}</span>
+            <strong>{post.label}</strong>
           </div>
           <iframe
-            key={post.url}
             src={post.embedUrl}
-            title={`${post.label} — ${brand}`}
-            loading="eager"
+            title={`${post.label} — ${item.marca}`}
+            loading="lazy"
             allow="encrypted-media"
             allowFullScreen
           />
-          <div className="cm-card-preview-footer">
-            <span className="cm-preview-progress" aria-hidden="true"><span /></span>
-            <a href={post.url} target="_blank" rel="noopener noreferrer">Abrir en Instagram ↗</a>
-          </div>
-        </>
-      ) : (
+          <a href={post.url} target="_blank" rel="noopener noreferrer">Ver publicación original ↗</a>
+        </article>
+      ))}
+      {posts.length === 0 && (
         <div className="cm-card-preview-empty">
           <span className="cm-preview-instagram" aria-hidden="true">◎</span>
-          <p>{post ? "La vista previa finalizó." : "Explorá las publicaciones de este proyecto."}</p>
-          <span>{post ? "Volvé a seleccionar una publicación para verla." : "Seleccioná “Vista previa 10 s” en cualquiera de los enlaces."}</span>
+          <p>Próximamente, nuevas publicaciones.</p>
         </div>
       )}
-    </aside>
+    </div>
   );
 }
 
 function CasoMarcaCard({ item, index }: { item: MarcaProyecto; index: number }) {
-  const [selectedPost, setSelectedPost] = useState<MarcaProyecto["enlacesMarca"][number] | null>(() => item.enlacesMarca[0] ?? null);
-  const [previewToken, setPreviewToken] = useState(0);
-
   return (
     <article className={`cm-case cm-case-${item.id}`}>
       <div className="cm-case-copy">
@@ -132,22 +117,15 @@ function CasoMarcaCard({ item, index }: { item: MarcaProyecto; index: number }) 
         <a className="cm-primary-link" href={item.reelPrincipalUrl} target="_blank" rel="noopener noreferrer">
           Ver publicación destacada <span aria-hidden="true">↗</span>
         </a>
-        <div className="cm-post-links" aria-label={`Más publicaciones de ${item.marca}`}>
+        <div className="cm-post-links" aria-label={`Publicaciones de ${item.marca}`}>
           {item.enlacesMarca.map(post => (
             <span className="cm-post-link-item" key={post.url}>
               <a href={post.url} target="_blank" rel="noopener noreferrer">{post.label} ↗</a>
-              {post.embedUrl && (
-                <button type="button" className="cm-preview-trigger"
-                  aria-pressed={selectedPost?.url === post.url}
-                  onClick={() => { setSelectedPost(post); setPreviewToken(token => token + 1); }}>
-                  Ver en vista previa ↗
-                </button>
-              )}
             </span>
           ))}
         </div>
       </div>
-      <InstagramCardPreview key={previewToken} brand={item.marca} post={selectedPost} previewToken={previewToken} />
+      <InstagramPreviews item={item} />
     </article>
   );
 }
