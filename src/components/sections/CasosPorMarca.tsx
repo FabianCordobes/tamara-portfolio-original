@@ -78,14 +78,10 @@ function InstagramCardPreview({ brand, post, previewToken }: { brand: string; po
   const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (!post) {
-      setVisible(false);
-      return;
-    }
-    setVisible(true);
+    if (!post) return;
     const timeoutId = window.setTimeout(() => setVisible(false), 10_000);
     return () => window.clearTimeout(timeoutId);
-  }, [post, previewToken]);
+  }, [post]);
 
   return (
     <aside className="cm-card-preview" aria-label={`Vista previa de Instagram de ${brand}`}>
@@ -151,7 +147,7 @@ function CasoMarcaCard({ item, index }: { item: MarcaProyecto; index: number }) 
           ))}
         </div>
       </div>
-      <InstagramCardPreview brand={item.marca} post={selectedPost} previewToken={previewToken} />
+      <InstagramCardPreview key={previewToken} brand={item.marca} post={selectedPost} previewToken={previewToken} />
     </article>
   );
 }
