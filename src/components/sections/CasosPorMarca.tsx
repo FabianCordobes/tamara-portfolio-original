@@ -74,86 +74,84 @@ const PROYECTOS_MARCA: MarcaProyecto[] = [
   },
 ];
 
-function InstagramFloatingPreview({ post, brand }: { post: MarcaProyecto["enlacesMarca"][number]; brand: string }) {
-  const [isOpen, setIsOpen] = useState(false);
+function InstagramCardPreview({ brand, post }: { brand: string; post: MarcaProyecto["enlacesMarca"][number] | null }) {
+  const [visible, setVisible] = useState(false);
 
   useEffect(() => {
-    if (!isOpen) return;
-    const timeoutId = window.setTimeout(() => setIsOpen(false), 10_000);
+    if (!post) {
+      setVisible(false);
+      return;
+    }
+    setVisible(true);
+    const timeoutId = window.setTimeout(() => setVisible(false), 10_000);
     return () => window.clearTimeout(timeoutId);
-  }, [isOpen]);
+  }, [post]);
 
   return (
-    <span className="cm-preview-wrap">
-      <button
-        type="button"
-        className="cm-preview-trigger"
-        aria-expanded={isOpen}
-        onClick={() => setIsOpen(open => !open)}
-      >
-        Vista previa 10 s <span aria-hidden="true">↗</span>
-      </button>
-      {isOpen && post.embedUrl && (
-        <span className="cm-preview-popover" role="dialog" aria-label={`Vista previa de ${post.label} — ${brand}`}>
-          <span className="cm-preview-popover-head">
-            <span><strong>{post.label}</strong><small>Vista previa · se cierra en 10 segundos</small></span>
-            <button type="button" className="cm-preview-close" aria-label="Cerrar vista previa" onClick={() => setIsOpen(false)}>×</button>
-          </span>
+    <aside className="cm-card-preview" aria-label={`Vista previa de Instagram de ${brand}`}>
+      {post && visible ? (
+        <>
+          <div className="cm-card-preview-heading">
+            <span><strong>{post.label}</strong><small>Vista previa · 10 segundos</small></span>
+            <span className="cm-preview-live">PREVIEW</span>
+          </div>
           <iframe
+            key={post.url}
             src={post.embedUrl}
             title={`${post.label} — ${brand}`}
             loading="eager"
             allow="encrypted-media"
             allowFullScreen
           />
-          <span className="cm-preview-progress" aria-hidden="true"><span /></span>
-          <a href={post.url} target="_blank" rel="noopener noreferrer">Abrir publicación en Instagram ↗</a>
-        </span>
+          <div className="cm-card-preview-footer">
+            <span className="cm-preview-progress" aria-hidden="true"><span /></span>
+            <a href={post.url} target="_blank" rel="noopener noreferrer">Abrir en Instagram ↗</a>
+          </div>
+        </>
+      ) : (
+        <div className="cm-card-preview-empty">
+          <span className="cm-preview-instagram" aria-hidden="true">◎</span>
+          <p>{post ? "La vista previa finalizó." : "Explorá las publicaciones de este proyecto."}</p>
+          <span>{post ? "Volvé a seleccionar una publicación para verla." : "Seleccioná “Vista previa 10 s” en cualquiera de los enlaces."}</span>
+        </div>
       )}
-    </span>
+    </aside>
   );
 }
 
-function MediaFallback({ title, detail }: { title: string; detail: string }) {
-  return (
-    <div className="cm-media-fallback">
-      <span aria-hidden="true" className="cm-fallback-mark">TA</span>
-      <strong>{title}</strong>
-      <span>{detail}</span>
-    </div>
-  );
-}
-
-function ProyectoMedia({ item }: { item: MarcaProyecto }) {
-  const [flyerUnavailable, setFlyerUnavailable] = useState(false);
-  const [videoUnavailable, setVideoUnavailable] = useState(false);
+function CasoMarcaCard({ item, index }: { item: MarcaProyecto; index: number }) {
+  const [selectedPost, setSelectedPost] = useState<MarcaProyecto["enlacesMarca"][number] | null>(null);
 
   return (
-    <div className="cm-media-grid">
-      <figure className="cm-media-figure">
-        <div className="cm-media-frame cm-flyer-frame">
-          {flyerUnavailable ? (
-            <MediaFallback title="Pieza gráfica" detail="El flyer se incorporará próximamente." />
-          ) : (
-            <img src={item.flyerSrc} alt={`Pieza gráfica de ${item.marca}`} loading="lazy"
-              onError={() => setFlyerUnavailable(true)} />
-          )}
+    <article className={`cm-case cm-case-${item.id}`}>
+      <div className="cm-case-copy">
+        <div className="cm-case-meta">
+          <span className="eyebrow">Caso {String(index + 1).padStart(2, "0")}</span>
+          <span>{item.categoria}</span>
         </div>
-        <figcaption>01 / Pieza gráfica</figcaption>
-      </figure>
-      <figure className="cm-media-figure">
-        <div className="cm-media-frame cm-video-frame">
-          {videoUnavailable ? (
-            <MediaFallback title="Preview audiovisual" detail="El video estará disponible próximamente." />
-          ) : (
-            <video src={item.videoPreviewSrc} poster={item.flyerSrc} autoPlay loop muted playsInline
-              preload="none" aria-label={`Preview audiovisual de ${item.marca}`}
-              onError={() => setVideoUnavailable(true)} />
-          )}
+        <h3>{item.marca}</h3>
+        {item.metrica && <p className="cm-case-metric">{item.metrica}</p>}
+        <p className="cm-case-description">{item.descripcionUX}</p>
+        <a className="cm-primary-link" href={item.reelPrincipalUrl} target="_blank" rel="noopener noreferrer">
+          Ver publicación destacada <span aria-hidden="true">↗</span>
+        </a>
+        <div className="cm-post-links" aria-label={`Más publicaciones de ${item.marca}`}>
+          {item.enlacesMarca.map(post => (
+            <span className="cm-post-link-item" key={post.url}>
+              <a href={post.url} target="_blank" rel="noopener noreferrer">{post.label} ↗</a>
+              {post.embedUrl && (
+                <button type="button" className="cm-preview-trigger"
+                  aria-pressed={selectedPost?.url === post.url}
+                  onClick={() => setSelectedPost(post)}>
+                  Vista previa 10 s
+                </button>
+              )}
+            </span>
+          ))}
         </div>
-        <figcaption>02 / Preview de Reel</figcaption>
-      </figure>
-    </div>
+      </div>
+      <InstagramCardPreview brand={item.marca} post={selectedPost} />
+    </article>
   );
 }
 
@@ -171,29 +169,7 @@ export default function CasosPorMarca() {
 
         <div className="cm-case-list">
           {PROYECTOS_MARCA.map((item, index) => (
-            <article key={item.id} className={`cm-case cm-case-${item.id}`}>
-              <div className="cm-case-copy">
-                <div className="cm-case-meta">
-                  <span className="eyebrow">Caso {String(index + 1).padStart(2, "0")}</span>
-                  <span>{item.categoria}</span>
-                </div>
-                <h3>{item.marca}</h3>
-                {item.metrica && <p className="cm-case-metric">{item.metrica}</p>}
-                <p className="cm-case-description">{item.descripcionUX}</p>
-                <a className="cm-primary-link" href={item.reelPrincipalUrl} target="_blank" rel="noopener noreferrer">
-                  Ver publicación destacada <span aria-hidden="true">↗</span>
-                </a>
-                <div className="cm-post-links" aria-label={`Más publicaciones de ${item.marca}`}>
-                  {item.enlacesMarca.map(post => (
-                    <span className="cm-post-link-item" key={post.url}>
-                      <a href={post.url} target="_blank" rel="noopener noreferrer">{post.label} ↗</a>
-                      {post.embedUrl && <InstagramFloatingPreview post={post} brand={item.marca} />}
-                    </span>
-                  ))}
-                </div>
-              </div>
-              <ProyectoMedia item={item} />
-            </article>
+            <CasoMarcaCard key={item.id} item={item} index={index} />
           ))}
         </div>
       </div>
